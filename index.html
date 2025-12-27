@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Goat Work of Humanity</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root {
+  --border:#e5e5e5;
+}
+body {
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  color:#111;
+  background:#fff;
+}
+header {
+  padding:20px 40px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+}
+header h1 {
+  letter-spacing:2px;
+  text-transform:uppercase;
+  font-size:18px;
+}
+nav a {
+  margin-left:20px;
+  text-decoration:none;
+  color:#111;
+  font-size:14px;
+}
+.hero {
+  text-align:center;
+  padding:80px 20px;
+}
+.products {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+  padding:40px;
+}
+.product {
+  border:1px solid var(--border);
+  padding:15px;
+}
+.product img {
+  width:100%;
+  height:320px;
+  object-fit:cover;
+}
+button {
+  width:100%;
+  padding:12px;
+  background:#000;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+  text-transform:uppercase;
+}
+select,input {
+  width:100%;
+  padding:10px;
+  margin-bottom:10px;
+}
+.admin {
+  display:none;
+  padding:40px;
+  background:#fafafa;
+  border-top:1px solid var(--border);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Goat Work of Humanity</h1>
+  <nav>
+    <a href="#">Shop</a>
+    <a href="#">Lookbook</a>
+    <a href="#">Contact</a>
+    <a href="#" onclick="openAdmin()">Admin</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Designed With Purpose</h2>
+  <p>Limited streetwear drops</p>
+</section>
+
+<section class="products" id="products"></section>
+
+<section class="admin" id="admin">
+  <h2>Admin Panel</h2>
+  <input id="pname" placeholder="Product name">
+  <input id="pprice" placeholder="Price">
+  <input id="pimage" placeholder="Image URL">
+  <button onclick="addProduct()">Add Product</button>
+</section>
+
+<script>
+const ADMIN_PASSWORD = "goat123"; // CHANGE THIS
+
+let products = [
+  { name:"GWOH Black Tee", price:45, image:"https://via.placeholder.com/600x800" }
+];
+
+function render() {
+  const el = document.getElementById("products");
+  el.innerHTML="";
+  products.forEach(p=>{
+    el.innerHTML+=`
+      <div class="product">
+        <img src="${p.image}">
+        <h3>${p.name}</h3>
+        <p>$${p.price}</p>
+        <select>
+          <option>S</option><option>M</option><option>L</option><option>XL</option>
+        </select>
+        <button onclick="pay()">Pay with Cash App</button>
+      </div>`;
+  });
+}
+
+function pay() {
+  window.location.href="https://cash.app/$givememoneyeveryday";
+}
+
+function addProduct() {
+  products.push({
+    name:pname.value,
+    price:pprice.value,
+    image:pimage.value
+  });
+  render();
+}
+
+function openAdmin() {
+  const pass = prompt("Admin password:");
+  if(pass === ADMIN_PASSWORD) {
+    document.getElementById("admin").style.display="block";
+  } else {
+    alert("Wrong password");
+  }
+}
+
+render();
+</script>
+
+</body>
+</html>
